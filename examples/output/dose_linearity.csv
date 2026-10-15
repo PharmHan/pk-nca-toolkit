@@ -1,0 +1,4 @@
+Parameter,N,alpha,beta,se_beta,ci_lower,ci_upper,crit_lower,crit_upper,conclusion
+Cmax,32,3.4035,0.9247,0.0545,0.8322,1.0173,0.8927,1.1073,Inconclusive
+AUC0-t,32,6.1086,0.9113,0.0827,0.7709,1.0517,0.8927,1.1073,Inconclusive
+AUC0-inf,32,6.1256,0.9091,0.0839,0.7667,1.0514,0.8927,1.1073,Inconclusive
