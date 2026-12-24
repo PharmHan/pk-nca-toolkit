@@ -1,3 +1,24 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Local config and clinical data: keep outside public repositories
+.env
+.env.*
+input/
+inputs/
+data/
+output/
+outputs/
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.xlsm
+*.xpt
+*.sas7bdat
+*.parquet
+*.dta
+*.rds
+# The already tracked, synthetic examples are not affected.
+# Review each staged file; ignores are not a confidentiality guarantee.
