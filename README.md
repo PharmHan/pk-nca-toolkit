@@ -67,6 +67,50 @@ pytest -q
 
 Tests check the AUC algorithm against analytic results (exact for a mono-exponential decline; AUC<sub>0-∞</sub>, λ<sub>z</sub>, CL/F and V<sub>z</sub>/F against the one-compartment closed form F·Dose/CL), geometric statistics, power-model criteria and food-effect GMR recovery.
 
+
+## Observed steady-state dosing interval cross-check
+
+Use only when steady state is established independently and the actual sampling
+times and dose are verified. Provide one interval per participant/profile, with
+actual hours after the interval start (0) through the observed end (tau, before
+the next dose). The helper rejects unpaired, missing, unsorted, duplicate,
+nonfinite and off-boundary observations; it does not interpolate boundaries,
+extrapolate, impute concentrations or infer steady state. Check planned sample
+coverage against the study's analysis plan separately; an optional method-defined
+maximum adjacent time gap can be supplied as max_gap_h. BLQ is an error unless
+explicitly set to zero according to the analysis plan (blq="zero").
+
+Dose is the active drug mass per interval, not total daily dose for a multiple-dose
+daily regimen or product mass. Supported explicit dose units: g, mg, ug (microgram);
+concentration units: ng/mL, ug/L, ug/mL, mg/L. Output AUCtau is h*ng/mL, Cavg,
+Cmax and observed Cmin are ng/mL, Tmax is hours, and apparent CLss/F is L/h.
+The calculation uses linear-up/log-down integration, Cavg = AUCtau/tau,
+CLss/F = dose_mg * 1000 / AUCtau for extravascular dosing. Do not substitute
+nominal timestamps for actual observations without an applicable documented rule.
+
+Fictitious constant profile (not a study result):
+
+    from pknca import steady_state_profile
+    result = steady_state_profile(
+        [0, 2, 4], [100, 100, 100], tau_h=4,
+        dose=2, dose_unit="mg", conc_unit="ng/mL",
+        max_gap_h=2,
+    )
+    # AUCtau=400 h*ng/mL; Cavg=100 ng/mL; CLss/F=5 L/h
+
+Calculate each eligible individual separately, then summarize the resulting
+parameters using the existing describe helper. Do not compute clearance
+from the mean concentration profile or mean AUC; it is a nonlinear ratio.
+This helper is for independent numerical QC only, is not clinically validated,
+and does not recommend or adjust doses.
+
+## Public data safety
+
+The checked-in examples are synthetic. Keep actual study inputs, exports and
+results outside this repository; inspect every staged file before committing.
+Ignore rules reduce accidental additions, but do not protect tracked files or
+guarantee confidentiality. Do not force-add clinical files or credentials.
+
 ## Disclaimer
 
 For education and independent cross-checking. It is not a validated system; regulatory analyses should use validated software and a prespecified SAP.
